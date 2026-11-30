@@ -1,0 +1,12 @@
+---
+description: Governança do conhecimento versionado
+alwaysApply: true
+---
+
+# Governança
+
+- O Markdown em `docs/` é a fonte canônica do que pode ser respondido.
+- Não duplique a mesma regra em páginas diferentes. Aponte o documento dono.
+- Não declare gate, teste ou validação sem evidência reproduzível.
+- Não altere Confluence, Jira ou outro sistema externo nesta fase.
+- Conteúdo corporativo não entra neste repositório enquanto ele for público.

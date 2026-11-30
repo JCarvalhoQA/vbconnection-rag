@@ -1,0 +1,12 @@
+---
+description: Fluxo Git
+alwaysApply: true
+---
+
+# Git
+
+- Conventional Commits.
+- Sem force push e sem merge automático.
+- Sem coautoria de IA.
+- Branch de trabalho: `feat/knowledge-platform-foundation` até o PR ser aceito.
+- Não commite `.env`, índice vetorial, modelo ou auditoria.

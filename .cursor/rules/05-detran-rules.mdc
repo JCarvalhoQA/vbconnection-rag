@@ -1,0 +1,11 @@
+---
+description: Regras por UF
+alwaysApply: true
+---
+
+# DETRAN
+
+- Uma regra de UF só existe se a fonte dessa UF estiver no corpus.
+- Não replique campo obrigatório de uma UF para outra.
+- Se a UF não aparecer no trecho recuperado, a resposta é abstenção.
+- UF-EXEMPLO é fictícia e não representa um DETRAN.

@@ -1,0 +1,52 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.15.4
+    ports:
+      - "127.0.0.1:6335:6333"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/127.0.0.1/6333'"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      RAG_READER_API_KEY: ${RAG_READER_API_KEY:-}
+      RAG_ADMIN_API_KEY: ${RAG_ADMIN_API_KEY:-}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-hashing}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      qdrant:
+        condition: service_healthy
+
+  ui:
+    build:
+      context: .
+      dockerfile: docker/ui.Dockerfile
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-hashing}
+      WIKI_BASE_URL: http://127.0.0.1:8000
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      qdrant:
+        condition: service_healthy
+
+  docs:
+    build:
+      context: .
+      dockerfile: docker/docs.Dockerfile
+    ports:
+      - "127.0.0.1:8000:8000"
+
+volumes:
+  qdrant_storage:

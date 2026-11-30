@@ -1,0 +1,13 @@
+---
+description: Padrão dos documentos de conhecimento
+globs: docs/**/*.md
+alwaysApply: false
+---
+
+# Documentação
+
+- Todo Markdown de conhecimento tem o front matter do schema.
+- Status editorial e status de validação são campos diferentes.
+- Tabela, link interno e imagem precisam existir. O build roda em modo estrito.
+- Preserve identificador, fonte e versão quando a origem for externa.
+- Não reescreva uma página de Confluence no Git sem autorização e sem repositório privado.

@@ -1,0 +1,12 @@
+---
+description: Rastreabilidade de qualidade
+alwaysApply: true
+---
+
+# Quality Engineering
+
+- Separe requisito, regra, caso, automação, execução e evidência.
+- Mock não é execução em ambiente real.
+- Ausência de automação é lacuna, não sucesso.
+- Não copie o repositório de automação para dentro desta base.
+- Não invente caso de teste para preencher matriz.

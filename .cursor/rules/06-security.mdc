@@ -1,0 +1,12 @@
+---
+description: Segurança e classificação
+alwaysApply: true
+---
+
+# Segurança
+
+- Não versione token, senha, CPF, contrato real, chassi real ou dump.
+- Não confie em papel enviado no corpo da requisição.
+- Filtre classificação antes da busca.
+- Redija segredo em log, citação e resumo de conector.
+- Integração externa desta fase é somente leitura.

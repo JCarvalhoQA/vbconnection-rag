@@ -1,0 +1,12 @@
+---
+description: Limites da arquitetura da plataforma
+alwaysApply: true
+---
+
+# Arquitetura
+
+- Embedding, vetor e LLM entram por interface. Não espalhe cliente de um fornecedor pelo código.
+- O pacote principal não depende de API externa de modelo.
+- Qdrant é o banco vetorial persistente. Testes podem usar memória.
+- Não crie módulo vazio só para simular a arquitetura.
+- Timeout é obrigatório em chamada HTTP.

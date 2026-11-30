@@ -1,0 +1,13 @@
+---
+description: Testes da plataforma
+globs: tests/**/*.py
+alwaysApply: false
+---
+
+# Testes
+
+- Teste de recuperação usa corpus sintético.
+- Cubra resposta encontrada, abstenção, recusa e documento restrito.
+- Não use credencial real em fixture.
+- O CI roda `pytest` mesmo quando um workflow separa a avaliação.
+- Atualize o teste quando mudar assinatura ou metadado.

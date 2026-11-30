@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vbconnection.local/schemas/document-frontmatter.schema.json",
+  "title": "DocumentFrontMatter",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "product",
+    "module",
+    "document_type",
+    "status",
+    "validation_status",
+    "owner",
+    "environment",
+    "classification",
+    "source_type",
+    "source_url",
+    "source_id",
+    "source_version",
+    "last_review",
+    "jira_issues",
+    "related_documents",
+    "tags"
+  ],
+  "properties": {
+    "id": {"type": "string", "pattern": "^DOC-[A-Z0-9]+(-[A-Z0-9]+)*$"},
+    "title": {"type": "string", "minLength": 3},
+    "product": {"type": "string", "enum": ["vbconnection"]},
+    "module": {"type": "string", "minLength": 2},
+    "document_type": {
+      "type": "string",
+      "enum": [
+        "functional_specification",
+        "business_rule",
+        "architecture",
+        "api_contract",
+        "test_artifact",
+        "runbook",
+        "template",
+        "glossary",
+        "governance",
+        "index",
+        "evaluation"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "in_review", "approved", "deprecated", "archived"]
+    },
+    "validation_status": {
+      "type": "string",
+      "enum": ["not_validated", "partially_validated", "validated", "divergent", "blocked"]
+    },
+    "owner": {"type": "string", "minLength": 2},
+    "environment": {
+      "type": "string",
+      "enum": ["HMG", "PRD", "LOCAL", "SYNTHETIC", "ANY"]
+    },
+    "classification": {
+      "type": "string",
+      "enum": ["public", "internal", "confidential", "restricted"]
+    },
+    "source_type": {
+      "type": "string",
+      "enum": ["confluence", "jira", "git", "postman", "openapi", "manual", "synthetic"]
+    },
+    "source_url": {"type": ["string", "null"]},
+    "source_id": {"type": ["string", "null"]},
+    "source_version": {"type": ["string", "null"]},
+    "last_review": {
+      "anyOf": [
+        {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+        {"type": "null"}
+      ]
+    },
+    "jira_issues": {"type": "array", "items": {"type": "string", "pattern": "^[A-Z][A-Z0-9]+-\\d+$"}},
+    "related_documents": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^DOC-[A-Z0-9]+(-[A-Z0-9]+)*$"}
+    },
+    "tags": {"type": "array", "items": {"type": "string", "minLength": 2}},
+    "rule_ids": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^BR-[A-Z0-9]+(-[A-Z0-9]+)*$"}
+    },
+    "test_case_ids": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^TC-[A-Z0-9]+(-[A-Z0-9]+)*$"}
+    },
+    "automation_refs": {"type": "array", "items": {"type": "string"}},
+    "ufs": {"type": "array", "items": {"type": "string"}},
+    "depends_on_mock": {"type": "boolean"},
+    "executed_in_real_environment": {"type": "boolean"}
+  }
+}

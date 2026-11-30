@@ -1,0 +1,12 @@
+---
+description: Evidência antes de afirmação
+alwaysApply: true
+---
+
+# Evidência
+
+- Afirmação de comportamento aponta documento, fonte ou teste.
+- Documento desatualizado ou deprecated aparece como tal.
+- Divergência entre fontes é reportada, não resolvida por chute.
+- Meta de métrica não é resultado. Publique o número medido.
+- Não diga que a wiki, o índice ou o MCP funcionam sem ter executado.

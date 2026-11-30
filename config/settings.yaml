@@ -1,0 +1,31 @@
+chunking:
+  min_tokens: 400
+  max_tokens: 800
+  overlap_tokens: 80
+  hard_max_tokens: 1200
+retrieval:
+  top_k: 5
+  candidate_k: 20
+  rrf_k: 60
+  dense_floor: 0.15
+  salient_coverage: 0.75
+embedding:
+  provider: hashing
+  model: hashing-sha256-v1
+  dimension: 384
+  # BGE-M3 é a opção desejada. O FastEmbed Python 0.9.1 ainda não publica esse modelo.
+  fastembed_model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+index:
+  classifications:
+    - public
+    - internal
+qdrant:
+  collection: vbconnection_knowledge
+wiki:
+  base_url: http://127.0.0.1:8000
+ollama:
+  base_url: http://127.0.0.1:11434
+  model: llama3.2:3b
+  timeout_seconds: 60
+security:
+  allow_corporate_export: false
