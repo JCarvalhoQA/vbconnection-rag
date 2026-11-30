@@ -1,0 +1,132 @@
+{
+  "rules": [
+    {
+      "rule_id": "BR-SYN-UF-001",
+      "documents": [
+        "DOC-DTR-002"
+      ],
+      "test_cases": [],
+      "automation_refs": [],
+      "ufs": [
+        "UF-EXEMPLO"
+      ],
+      "validation_status": "not_validated"
+    },
+    {
+      "rule_id": "BR-SYN-ARS-001",
+      "documents": [
+        "DOC-RGR-003"
+      ],
+      "test_cases": [
+        "TC-SYN-002"
+      ],
+      "automation_refs": [],
+      "ufs": [
+        "UF-EXEMPLO"
+      ],
+      "validation_status": "not_validated"
+    },
+    {
+      "rule_id": "BR-SYN-PRZ-001",
+      "documents": [
+        "DOC-RGR-004"
+      ],
+      "test_cases": [],
+      "automation_refs": [],
+      "ufs": [
+        "UF-EXEMPLO"
+      ],
+      "validation_status": "divergent"
+    },
+    {
+      "rule_id": "BR-SYN-PRZ-002",
+      "documents": [
+        "DOC-RGR-005"
+      ],
+      "test_cases": [],
+      "automation_refs": [],
+      "ufs": [
+        "UF-EXEMPLO"
+      ],
+      "validation_status": "divergent"
+    },
+    {
+      "rule_id": "BR-SYN-CTR-001",
+      "documents": [
+        "DOC-RGR-002"
+      ],
+      "test_cases": [
+        "TC-SYN-001"
+      ],
+      "automation_refs": [
+        "tests/synthetic/test_contract.py"
+      ],
+      "ufs": [
+        "UF-EXEMPLO"
+      ],
+      "validation_status": "not_validated"
+    }
+  ],
+  "tests": [
+    {
+      "test_case_id": "TC-SYN-002",
+      "documents": [
+        "DOC-RGR-003"
+      ],
+      "rules": [
+        "BR-SYN-ARS-001"
+      ],
+      "automation_refs": [],
+      "depends_on_mock": true,
+      "executed_in_real_environment": false
+    },
+    {
+      "test_case_id": "TC-SYN-001",
+      "documents": [
+        "DOC-RGR-002"
+      ],
+      "rules": [
+        "BR-SYN-CTR-001"
+      ],
+      "automation_refs": [
+        "tests/synthetic/test_contract.py"
+      ],
+      "depends_on_mock": false,
+      "executed_in_real_environment": false
+    }
+  ],
+  "gaps": [
+    {
+      "type": "rule_without_test",
+      "id": "BR-SYN-UF-001"
+    },
+    {
+      "type": "rule_without_automation",
+      "id": "BR-SYN-UF-001"
+    },
+    {
+      "type": "rule_without_automation",
+      "id": "BR-SYN-ARS-001"
+    },
+    {
+      "type": "rule_without_test",
+      "id": "BR-SYN-PRZ-001"
+    },
+    {
+      "type": "rule_without_automation",
+      "id": "BR-SYN-PRZ-001"
+    },
+    {
+      "type": "rule_without_test",
+      "id": "BR-SYN-PRZ-002"
+    },
+    {
+      "type": "rule_without_automation",
+      "id": "BR-SYN-PRZ-002"
+    },
+    {
+      "type": "test_without_automation",
+      "id": "TC-SYN-002"
+    }
+  ]
+}
