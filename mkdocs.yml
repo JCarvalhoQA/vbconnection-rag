@@ -1,0 +1,101 @@
+site_name: VBConnection Knowledge Base
+site_description: Central de conhecimento técnico, funcional e Quality Engineering.
+site_author: VBConnection Knowledge Engineering
+repo_url: https://github.com/JCarvalhoQA/vbconnection-rag
+repo_name: JCarvalhoQA/vbconnection-rag
+edit_uri: edit/feat/knowledge-platform-foundation/docs/
+docs_dir: docs
+site_dir: site
+use_directory_urls: true
+strict: true
+theme:
+  name: material
+  language: pt
+  logo: assets/marca-generica.svg
+  favicon: assets/marca-generica.svg
+  custom_dir: docs/overrides
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.path
+    - navigation.top
+    - navigation.indexes
+    - navigation.footer
+    - navigation.tracking
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+    - content.action.view
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Modo escuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Modo claro
+extra_css:
+  - stylesheets/extra.css
+hooks:
+  - scripts/mkdocs_status_hook.py
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+nav:
+  - Início: index.md
+  - Produto: produto/index.md
+  - Nova UX: nova-ux/index.md
+  - Regras:
+      - regras-de-negocio/index.md
+      - Registro de contrato sintético: regras-de-negocio/registro-contrato-sintetico.md
+      - Aditivo RS sintético: regras-de-negocio/aditivo-rs-sintetico.md
+      - Prazo aprovado: regras-de-negocio/prazo-aprovado.md
+      - Prazo obsoleto: regras-de-negocio/prazo-obsoleto.md
+  - DETRANs:
+      - detrans/index.md
+      - UF exemplo: detrans/uf-exemplo.md
+  - Integrações: integracoes/index.md
+  - APIs:
+      - api/index.md
+      - Contrato sintético: api/contrato-sintetico.md
+  - Quality Engineering:
+      - quality-engineering/index.md
+      - Rastreabilidade: quality-engineering/rastreabilidade.md
+  - Automação: automacao/index.md
+  - Postman: postman/index.md
+  - CI/CD: ci-cd/index.md
+  - Arquitetura:
+      - arquitetura/index.md
+      - Plataforma: arquitetura/plataforma.md
+  - Sustentação: sustentacao/index.md
+  - Glossário: glossario/index.md
+  - Knowledge AI: knowledge-ai/index.md
+  - Governança:
+      - governanca/index.md
+      - Classificação: governanca/classificacao.md
+      - Estados documentais: governanca/estados-documentais.md
+  - Modelos:
+      - modelos/regra-de-negocio.md
+      - modelos/especificacao-funcional.md
+plugins:
+  - search
