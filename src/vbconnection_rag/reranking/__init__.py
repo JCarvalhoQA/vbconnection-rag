@@ -1,0 +1,1 @@
+"""Reranking por cobertura lexical."""

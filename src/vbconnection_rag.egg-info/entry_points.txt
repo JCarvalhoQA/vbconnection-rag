@@ -1,0 +1,2 @@
+[console_scripts]
+vb-rag = vbconnection_rag.cli:main
