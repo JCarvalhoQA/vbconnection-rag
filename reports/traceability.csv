@@ -1,0 +1,6 @@
+rule_id,documents,test_cases,automation_refs,ufs,validation_status
+BR-SYN-UF-001,DOC-DTR-002,,,UF-EXEMPLO,not_validated
+BR-SYN-ARS-001,DOC-RGR-003,TC-SYN-002,,UF-EXEMPLO,not_validated
+BR-SYN-PRZ-001,DOC-RGR-004,,,UF-EXEMPLO,divergent
+BR-SYN-PRZ-002,DOC-RGR-005,,,UF-EXEMPLO,divergent
+BR-SYN-CTR-001,DOC-RGR-002,TC-SYN-001,tests/synthetic/test_contract.py,UF-EXEMPLO,not_validated
